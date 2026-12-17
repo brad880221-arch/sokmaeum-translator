@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>속마음 번역기 — 겉말 뒤의 진심과 센스 답장</title>
+<meta name="description" content="카톡·업무 말투의 겉말을 속마음으로 번역하고, 바로 보낼 수 있는 센스 답장 3종을 만들어 줍니다. 로그인·설치 없이 브라우저에서 바로.">
+<link rel="canonical" href="https://brad880221-arch.github.io/sokmaeum-translator/">
+<meta name="theme-color" content="#141326">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="속마음 번역기">
+<meta property="og:title" content="속마음 번역기 — 겉말 뒤의 진심과 센스 답장">
+<meta property="og:description" content="&quot;확인 후 공유드리겠습니다.&quot;의 진짜 뜻은? 관계를 고르고 문장을 붙여넣으면 속마음 해독 + 온도계 + 답장 3종까지. 로그인 없이 바로.">
+<meta property="og:url" content="https://brad880221-arch.github.io/sokmaeum-translator/">
+<meta property="og:image" content="https://brad880221-arch.github.io/sokmaeum-translator/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="속마음 번역기 — 겉말을 속마음으로, 센스 답장까지">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="속마음 번역기 — 겉말 뒤의 진심과 센스 답장">
+<meta name="twitter:description" content="관계를 고르고 문장을 붙여넣으면 속마음 해독 + 온도계 + 답장 3종. 로그인 없이 브라우저에서 바로.">
+<meta name="twitter:image" content="https://brad880221-arch.github.io/sokmaeum-translator/og-image.png">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%236d5efc'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle'%3E%F0%9F%97%A3%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="bg" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
+
+<header class="hero">
+  <div class="hero-inner">
+    <p class="kicker"><span class="dot"></span> 첫선 제1회 AI 창작·메이커 등단전 출품작</p>
+    <h1>속마음 번역기</h1>
+    <p class="lede">겉말은 예쁜데, 속은 글쎄.<br>관계를 고르고 문장을 붙여넣으면 <b>속마음</b>과 <b>센스 답장</b>이 나옵니다.</p>
+    <ul class="hero-chips" aria-label="주요 기능">
+      <li>🔓 로그인 없음</li>
+      <li>⚡ 브라우저에서 즉시</li>
+      <li>🔒 입력은 서버로 안 감</li>
+    </ul>
+  </div>
+</header>
+
+<main>
+  <!-- 입력 -->
+  <section class="panel" aria-labelledby="input-title">
+    <h2 id="input-title" class="sr-only">문장 입력</h2>
+
+    <div class="field">
+      <div class="field-head">
+        <span class="field-label">1. 누구에게 온 말인가요?</span>
+      </div>
+      <div class="relations" role="group" aria-label="관계 선택">
+        <button type="button" class="rel" data-rel="work" aria-pressed="true"><span class="rel-ico">💼</span><span>직장<small>상사·동료</small></span></button>
+        <button type="button" class="rel" data-rel="client" aria-pressed="false"><span class="rel-ico">🤝</span><span>거래처<small>· 고객</small></span></button>
+        <button type="button" class="rel" data-rel="crush" aria-pressed="false"><span class="rel-ico">💗</span><span>썸·연인<small>설렘 구간</small></span></button>
+        <button type="button" class="rel" data-rel="friend" aria-pressed="false"><span class="rel-ico">🍻</span><span>친구·지인<small>편한 사이</small></span></button>
+      </div>
+    </div>
+
+    <div class="field">
+      <div class="field-head">
+        <label class="field-label" for="text">2. 받은 문장을 붙여넣으세요</label>
+        <span class="counter" id="counter">0 / 300</span>
+      </div>
+      <textarea id="text" maxlength="300" rows="3" placeholder="예) 확인 후 공유드리겠습니다."
+        spellcheck="false" autocomplete="off"></textarea>
+      <p class="hint">카톡·메신저·메일에서 받은 문장 그대로 좋아요. 한 문장이면 충분합니다.</p>
+    </div>
+
+    <div class="field">
+      <div class="field-head">
+        <span class="field-label">3. 어디까지 말할까요?</span>
+      </div>
+      <div class="taste" role="group" aria-label="해독 강도">
+        <button type="button" class="taste-btn is-on" data-taste="soft" aria-pressed="true">🍚 순한맛<small>배려해서 읽기</small></button>
+        <button type="button" class="taste-btn" data-taste="spicy" aria-pressed="false">🌶️ 매운맛<small>팩트로 읽기</small></button>
+      </div>
+    </div>
+
+    <button type="button" id="go" class="primary">속마음 번역하기 <span aria-hidden="true">→</span></button>
+
+    <div class="presets">
+      <div class="presets-head">
+        <span>타이핑 없이 눌러보기</span>
+        <button type="button" id="shuffle" class="mini">🎲 랜덤</button>
+      </div>
+      <div class="preset-list" id="presetList"></div>
+    </div>
+  </section>
+
+  <!-- 결과 -->
+  <section id="result" class="result" hidden aria-live="polite">
+    <div class="result-top">
+      <div class="verdict-chip" id="verdictChip">—</div>
+      <div class="temp" id="tempBadge">속마음 온도 —</div>
+    </div>
+
+    <article class="card card-surface">
+      <h3 class="card-label">겉말 <span>Surface</span></h3>
+      <p class="surface-text" id="surfaceText"></p>
+    </article>
+
+    <article class="card card-inner">
+      <div class="card-head">
+        <h3 class="card-label">속마음 <span>Between the lines</span></h3>
+        <span class="taste-tag" id="tasteTag">순한맛</span>
+      </div>
+      <p class="inner-text" id="innerText"></p>
+      <p class="tip" id="tipText"></p>
+    </article>
+
+    <article class="card">
+      <h3 class="card-label">온도계 <span>Gauges</span></h3>
+      <div class="gauge" data-g="sincerity">
+        <div class="gauge-head"><span>진심도</span><b id="v-sincerity">0</b></div>
+        <div class="bar"><i></i></div>
+        <p class="gauge-note" id="n-sincerity"></p>
+      </div>
+      <div class="gauge" data-g="affection">
+        <div class="gauge-head"><span>호감도</span><b id="v-affection">0</b></div>
+        <div class="bar"><i></i></div>
+        <p class="gauge-note" id="n-affection"></p>
+      </div>
+      <div class="gauge" data-g="tension">
+        <div class="gauge-head"><span>긴장도</span><b id="v-tension">0</b></div>
+        <div class="bar"><i></i></div>
+        <p class="gauge-note" id="n-tension"></p>
+      </div>
+      <div class="indices">
+        <div class="index">
+          <span class="index-label">눈치 지수</span>
+          <strong id="v-nunchi">0</strong>
+          <span class="index-note" id="n-nunchi"></span>
+        </div>
+        <div class="index">
+          <span class="index-label">긴급도</span>
+          <strong id="v-urgency">0</strong>
+          <span class="index-note" id="n-urgency"></span>
+        </div>
+      </div>
+      <div class="signals" id="signals" aria-label="감지된 신호"></div>
+      <details class="how">
+        <summary>왜 이렇게 읽었나요?</summary>
+        <p>문장에서 <b>①어미·존댓말 ②말줄임·이모티콘 ③부정·완곡어 ④업무·관계 맥락 ⑤길이·문장부호</b> 다섯 축을 세어 점수를 냅니다. 같은 문장이라도 관계를 바꾸면 온도와 해독이 달라집니다. 규칙 기반이라 결과가 흔들리지 않고, 입력한 문장은 브라우저 밖으로 나가지 않습니다.</p>
+      </details>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <h3 class="card-label">바로 쓰는 답장 3종 <span>Copy &amp; send</span></h3>
+        <span class="copy-hint">눌러서 복사</span>
+      </div>
+      <div class="replies" id="replies"></div>
+    </article>
+
+    <div class="result-actions">
+      <button type="button" id="savePng" class="primary ghostless">🖼️ 결과 카드 저장</button>
+      <button type="button" id="shareLink" class="secondary">🔗 링크 복사</button>
+    </div>
+  </section>
+
+  <section class="about">
+    <h2>이 작품은 이렇게 만들었습니다</h2>
+    <div class="about-grid">
+      <div class="about-item">
+        <span class="about-no">A</span>
+        <b>사람이 한 일</b>
+        <p>문제 정의, 관계별 뉘앙스 분류 기준 설계, 해독 문구와 답장 문장 검수, UI 설계.</p>
+      </div>
+      <div class="about-item is-key">
+        <span class="about-no">B</span>
+        <b>AI와 함께한 일</b>
+        <p>한국출판인회의 3단계 원칙 중 <b>B단계(피드백·공동 구성)</b>. AI가 초안과 대안 문장을 제안하면, 사람이 판단해 고르고 고쳤습니다.</p>
+      </div>
+      <div class="about-item">
+        <span class="about-no">C</span>
+        <b>쓰지 않은 것</b>
+        <p>AI가 단독으로 완성한 결과물은 없습니다. 모든 해독 규칙과 문장은 사람이 검수했습니다.</p>
+      </div>
+    </div>
+    <p class="privacy-note">🔒 입력한 문장은 어디에도 저장·전송되지 않습니다. 모든 계산은 이 브라우저 안에서 끝납니다. 서버·로그인·API 키를 쓰지 않습니다.</p>
+  </section>
+</main>
+
+<footer>
+  <p class="foot-brand">속마음 번역기</p>
+  <p class="foot-sub">제1회 첫선 AI 창작·메이커 등단전 출품작 · 제작 <b>brad2911</b></p>
+  <p class="foot-fine">결과는 재미로 보는 해석입니다. 사람 마음은 원래 문장보다 조금 더 복잡하니까요.</p>
+</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
