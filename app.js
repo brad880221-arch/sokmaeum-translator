@@ -936,134 +936,138 @@
     x.fillRect(0, 0, W, H);
 
     var glow = x.createRadialGradient(900, 120, 0, 900, 120, 520);
-    glow.addColorStop(0, 'rgba(255,95,143,0.32)');
+    glow.addColorStop(0, 'rgba(255,95,143,0.30)');
     glow.addColorStop(1, 'rgba(255,95,143,0)');
     x.fillStyle = glow;
     x.fillRect(0, 0, W, H);
 
     var glow2 = x.createRadialGradient(120, 1180, 0, 120, 1180, 480);
-    glow2.addColorStop(0, 'rgba(109,94,252,0.34)');
+    glow2.addColorStop(0, 'rgba(109,94,252,0.32)');
     glow2.addColorStop(1, 'rgba(109,94,252,0)');
     x.fillStyle = glow2;
     x.fillRect(0, 0, W, H);
 
     var pad = 76;
+    var spicy = state.taste === 'spicy';
+    var innerW = W - pad * 2;
 
     // 상단 라벨
-    x.fillStyle = '#b9afff';
-    x.font = '700 24px ' + CANVAS_FONT;
-    x.letterSpacing = '6px';
-    x.fillText('속마음 번역기', pad, 108);
-    x.letterSpacing = '0px';
+    x.fillStyle = '#a99ee6';
+    x.font = '700 21px ' + CANVAS_FONT;
+    if ('letterSpacing' in x) x.letterSpacing = '5px';
+    x.fillText('속마음 번역기', pad, 94);
+    if ('letterSpacing' in x) x.letterSpacing = '0px';
 
     // 판정 칩
-    var spicy = state.taste === 'spicy';
-    x.font = '800 30px ' + CANVAS_FONT;
+    x.font = '800 28px ' + CANVAS_FONT;
     var chipText = r.intent.verdict;
-    var chipW = x.measureText(chipText).width + 52;
+    var chipW = Math.min(innerW, x.measureText(chipText).width + 48);
     x.fillStyle = 'rgba(255,255,255,0.10)';
-    roundRect(x, pad, 140, chipW, 56, 28); x.fill();
+    roundRect(x, pad, 126, chipW, 54, 27); x.fill();
     x.strokeStyle = 'rgba(255,255,255,0.18)'; x.lineWidth = 2; x.stroke();
     x.fillStyle = '#ffe6f0';
-    x.fillText(chipText, pad + 26, 178);
+    x.fillText(chipText, pad + 24, 162);
 
     // 겉말 카드
-    var y = 232;
+    var sy0 = 208;
     x.fillStyle = 'rgba(255,255,255,0.055)';
-    roundRect(x, pad, y, W - pad * 2, 176, 24); x.fill();
+    roundRect(x, pad, sy0, innerW, 138, 22); x.fill();
     x.fillStyle = '#9d93c9';
-    x.font = '700 20px ' + CANVAS_FONT;
-    x.fillText('겉말', pad + 32, y + 46);
-    var surf = fitLines(x, r.text, W - pad * 2 - 64, 34, 24, 2, '500');
+    x.font = '700 19px ' + CANVAS_FONT;
+    x.fillText('겉말', pad + 30, sy0 + 40);
+    var surf = fitLines(x, r.text, innerW - 60, 30, 22, 2, '500');
     x.fillStyle = '#e7e2ff';
     x.font = '500 ' + surf.size + 'px ' + CANVAS_FONT;
-    var sy = y + 92;
+    var sy = sy0 + 78;
     surf.lines.forEach(function (line) {
-      x.fillText(line, pad + 32, sy);
-      sy += surf.size * 1.42;
+      x.fillText(line, pad + 30, sy);
+      sy += surf.size * 1.4;
     });
 
     // 화살표
-    x.fillStyle = 'rgba(255,255,255,0.35)';
-    x.font = '700 30px ' + CANVAS_FONT;
-    x.fillText('↓', pad + 32, y + 208);
+    x.fillStyle = '#8b81c0';
+    x.font = '700 26px ' + CANVAS_FONT;
+    x.fillText('↓', pad + 30, 378);
 
     // 속마음
-    var iy = y + 240;
     x.fillStyle = '#ff9fbe';
-    x.font = '700 20px ' + CANVAS_FONT;
-    x.fillText('속마음 · ' + (spicy ? '매운맛' : '순한맛'), pad, iy);
+    x.font = '700 19px ' + CANVAS_FONT;
+    x.fillText('속마음 · ' + (spicy ? '매운맛' : '순한맛'), pad, 410);
 
     var bodyText = spicy ? r.intent.spicy : r.intent.soft;
-    var body = fitLines(x, bodyText, W - pad * 2, 40, 26, 9, '600');
+    var body = fitLines(x, bodyText, innerW, 36, 24, 6, '600');
     x.fillStyle = '#ffffff';
     x.font = '600 ' + body.size + 'px ' + CANVAS_FONT;
-    var by = iy + 58;
+    var by = 450;
     body.lines.forEach(function (line) {
       x.fillText(line, pad, by);
-      by += body.size * 1.52;
+      by += body.size * 1.5;
     });
 
     // 온도계
-    var gy = Math.max(by + 42, 800);
+    var gy = Math.max(by + 34, 800);
     var gauges = [
       { k: '진심도', v: r.metrics.sincerity, c1: '#6d5efc', c2: '#a97bff' },
       { k: '호감도', v: r.metrics.affection, c1: '#ff5f8f', c2: '#ff9c6b' },
       { k: '긴장도', v: r.metrics.tension, c1: '#1fc8b3', c2: '#5b8dff' }
     ];
     gauges.forEach(function (gg, i) {
-      var yy = gy + i * 74;
-      x.font = '700 24px ' + CANVAS_FONT;
+      var yy = gy + i * 66;
+      x.font = '700 23px ' + CANVAS_FONT;
       x.fillStyle = '#cfc7ee';
       x.fillText(gg.k, pad, yy);
       x.fillStyle = '#ffffff';
-      x.font = '800 26px ' + CANVAS_FONT;
-      x.fillText(String(gg.v), pad + 120, yy);
-      var bx = pad + 190, bw = W - pad * 2 - 190;
+      x.font = '800 25px ' + CANVAS_FONT;
+      x.fillText(String(gg.v), pad + 122, yy);
+      var bx = pad + 190, bw = innerW - 190;
       x.fillStyle = 'rgba(255,255,255,0.13)';
-      roundRect(x, bx, yy - 18, bw, 16, 8); x.fill();
+      roundRect(x, bx, yy - 15, bw, 14, 7); x.fill();
       var lg = x.createLinearGradient(bx, 0, bx + bw, 0);
       lg.addColorStop(0, gg.c1); lg.addColorStop(1, gg.c2);
       x.fillStyle = lg;
-      roundRect(x, bx, yy - 18, Math.max(16, bw * gg.v / 100), 16, 8); x.fill();
+      roundRect(x, bx, yy - 15, Math.max(14, bw * gg.v / 100), 14, 7); x.fill();
     });
 
     // 지수
-    var ix = gy + 3 * 74 + 14;
+    var ix = gy + 3 * 66 + 16;
+    var halfW = (innerW - 20) / 2;
     x.fillStyle = 'rgba(255,255,255,0.07)';
-    roundRect(x, pad, ix, (W - pad * 2 - 20) / 2, 104, 20); x.fill();
-    roundRect(x, pad + (W - pad * 2 - 20) / 2 + 20, ix, (W - pad * 2 - 20) / 2, 104, 20); x.fill();
+    roundRect(x, pad, ix, halfW, 88, 18); x.fill();
+    roundRect(x, pad + halfW + 20, ix, halfW, 88, 18); x.fill();
     x.fillStyle = '#9d93c9';
-    x.font = '700 20px ' + CANVAS_FONT;
-    x.fillText('눈치 지수', pad + 26, ix + 40);
-    x.fillText('긴급도', pad + (W - pad * 2 - 20) / 2 + 46, ix + 40);
+    x.font = '700 19px ' + CANVAS_FONT;
+    x.fillText('눈치 지수', pad + 24, ix + 32);
+    x.fillText('긴급도', pad + halfW + 44, ix + 32);
     x.fillStyle = '#ffffff';
-    x.font = '800 40px ' + CANVAS_FONT;
-    x.fillText(String(r.metrics.nunchi), pad + 26, ix + 84);
-    x.fillText(String(r.metrics.urgency), pad + (W - pad * 2 - 20) / 2 + 46, ix + 84);
+    x.font = '800 36px ' + CANVAS_FONT;
+    x.fillText(String(r.metrics.nunchi), pad + 24, ix + 72);
+    x.fillText(String(r.metrics.urgency), pad + halfW + 44, ix + 72);
 
     // 답장 한 줄
-    var ry = ix + 150;
+    var ry = ix + 88 + 18;
     x.fillStyle = 'rgba(255,255,255,0.06)';
-    roundRect(x, pad, ry, W - pad * 2, 148, 22); x.fill();
+    roundRect(x, pad, ry, innerW, 118, 20); x.fill();
     x.fillStyle = '#8ee8d9';
-    x.font = '700 19px ' + CANVAS_FONT;
-    x.fillText('이렇게 답해보세요 — ' + STYLES[0].name, pad + 28, ry + 40);
-    var rep = fitLines(x, r.replies[0], W - pad * 2 - 56, 27, 20, 2, '600');
+    x.font = '700 18px ' + CANVAS_FONT;
+    x.fillText('이렇게 답해보세요 — ' + STYLES[0].name, pad + 26, ry + 34);
+    var rep = fitLines(x, r.replies[0], innerW - 52, 25, 19, 2, '600');
     x.fillStyle = '#f2eeff';
     x.font = '600 ' + rep.size + 'px ' + CANVAS_FONT;
-    var ryy = ry + 84;
+    var ryy = ry + 72;
     rep.lines.forEach(function (line) {
-      x.fillText(line, pad + 28, ryy);
-      ryy += rep.size * 1.42;
+      x.fillText(line, pad + 26, ryy);
+      ryy += rep.size * 1.4;
     });
 
     // 푸터
-    x.fillStyle = 'rgba(255,255,255,0.42)';
-    x.font = '600 21px ' + CANVAS_FONT;
-    x.fillText('속마음 번역기 · 겉말 뒤의 진심 읽기', pad, H - 56);
+    x.fillStyle = '#a89ecb';
+    x.font = '600 20px ' + CANVAS_FONT;
+    x.fillText('속마음 번역기 · 겉말 뒤의 진심 읽기', pad, H - 44);
+    if ('letterSpacing' in x) x.letterSpacing = '0px';
     x.textAlign = 'right';
-    x.fillText('brad880221-arch.github.io/sokmaeum-translator', W - pad, H - 56);
+    x.fillStyle = '#8d84b3';
+    x.font = '600 19px ' + CANVAS_FONT;
+    x.fillText('github.com/brad880221-arch/sokmaeum-translator', W - pad, H - 44);
     x.textAlign = 'left';
 
     return c;
