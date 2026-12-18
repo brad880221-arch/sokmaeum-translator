@@ -1,5 +1,7 @@
 # 속마음 번역기 (Sokmaeum Translator)
 
+[![첫선 제1회 출품작](https://cheotseon.com/assets/expo/badge-1st.svg?v=2)](https://cheotseon.com/?booth=entry-mxr674u0-xfs4o&utm_source=badge&utm_medium=embed)
+
 카톡·업무 말투의 **겉말**을 **속마음**으로 번역하고, 바로 보낼 수 있는 **센스 답장 3종**을 만들어 주는 웹앱입니다.
 
 👉 **바로 써보기: https://brad880221-arch.github.io/sokmaeum-translator/**

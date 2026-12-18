@@ -301,6 +301,11 @@ footer{max-width:720px;margin:0 auto;padding:8px 20px 56px;text-align:center}
 .foot-brand{font-size:13px;font-weight:800;color:var(--ink-2);margin:0 0 3px;letter-spacing:-.02em}
 .foot-sub{font-size:11.5px;color:var(--ink-3);margin:0 0 8px}
 .foot-sub b{color:var(--ink-2)}
+.foot-badge{margin:14px 0 14px}
+.foot-badge a{display:inline-block;line-height:0;border-radius:8px;transition:transform .18s ease,box-shadow .18s ease}
+.foot-badge a:hover{transform:translateY(-1px);box-shadow:0 8px 20px -10px rgba(24,20,60,.4)}
+.foot-badge a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.foot-badge img{display:block;height:44px;width:auto;border-radius:8px}
 .foot-fine{font-size:10.5px;color:#a8a5ba;margin:0}
 
 /* 토스트 */
